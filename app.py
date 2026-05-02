@@ -1,12 +1,10 @@
 import os
-from typing import Optional
 
 import requests
 from bs4 import BeautifulSoup
 from fastapi import FastAPI
 from openai import OpenAI
 from pydantic import BaseModel
-
 
 app = FastAPI(title="Website Analyzer API")
 
@@ -42,7 +40,7 @@ def _local_summary(question: str, text: str) -> str:
     )
 
 
-def _call_openai(question: str, text: str) -> Optional[str]:
+def _call_openai(question: str, text: str) -> str | None:
     api_key = os.getenv("OPENAI_API_KEY")
     if not api_key:
         return None
